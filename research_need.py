@@ -18,7 +18,6 @@ NEED_SIGNATURE_VERSION = 1
 PURPOSES = ["source_statement", "practical_applicability", "procedure", "mechanism", "comparison",
             "other"]
 FIELDS = ["subject", "qualifiers", "processing_action", "purpose", "context"]
-SITUATIONS = ["EXACT", "SAME_NEED", "RELATED", "RELATED_NEW_QUALIFIER", "NEW"]
 ARTICLES = frozenset(("a", "an", "the"))
 # Words the plural rule must leave alone (they end in s but are not plurals).
 KEEP_S = frozenset(("this", "was", "has", "is", "its", "yes", "less", "unless", "gas", "bus",

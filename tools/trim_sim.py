@@ -25,11 +25,6 @@ sys.path.insert(0, str(ROOT))
 import research as R  # noqa: E402
 
 HEAD = re.compile(r"^(PASSAGE \[(h\d+)\].*|PASSAGE:|CONTEXT:|SOURCE: .*|=====)$")
-# chars per evidence token, measured on one saved run (--calibrate <run folder>): its reasoner
-# input against the answer call's cache-write tokens; 3.0 without one. Set in main().
-CHARS_PER_TOKEN = None
-
-
 def norm(text):
     return " ".join(text.lower().split())
 
@@ -136,7 +131,7 @@ def facts_in(text, spec):
     return {name for name, p in spec.get("required", {}).items() if re.search(p, t, re.I)}
 
 
-def evaluate(all_runs, specs, k, budgets, show=False):
+def evaluate(all_runs, specs, k, budgets):
     """(ok, rows): ok when every fact present before is present after in every run."""
     ok, rows = True, []
     for qid, folder, depth, hits, text in all_runs:

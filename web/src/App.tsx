@@ -239,7 +239,7 @@ function ResearchView({
 
       {item.status === "done" && result && (
         <>
-          <Sources key={item.id} sources={result.sources} citations={result.citations} focus={focus} idPrefix={`r-${item.id}`} />
+          <Sources key={item.id} sources={result.sources} citations={result.citations} answer={result.answer} focus={focus} idPrefix={`r-${item.id}`} />
           {onResearchAgain && (<div className="research-actions">
             <button
               className="ghost-button small"

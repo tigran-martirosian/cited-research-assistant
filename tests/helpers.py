@@ -8,7 +8,7 @@ import copy
 import json
 import sys
 import tempfile
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -91,16 +91,24 @@ def offline(stub):
         root = Path(tmp)
         titles = root / "titles.json"
         titles.write_text(json.dumps(stub.titles), encoding="utf-8")
-        with mock.patch.object(research, "ROOT", root), \
-                mock.patch.object(research, "CACHE_DIR", root / "cache"), \
-                mock.patch.object(research, "TITLES_FILE", titles), \
-                mock.patch.object(research, "MEMORY_DB", root / "memory.db"), \
-                mock.patch.object(research, "REUSE_DIR", root / "reuse"), \
-                mock.patch.object(research, "VOCAB_FILE", root / "vocabulary.json"), \
-                mock.patch.object(research.settings, "LOGS_DIR", root / "logs"), \
-                mock.patch.object(research, "NOTEBOOK", "test-notebook"), \
-                mock.patch.object(research, "preflight", lambda *a, **kw: {"ok": True, "cached": True}), \
-                mock.patch.object(research, "run_child", lambda run, cmd, **kw: (0, "{}", "", None)), \
-                mock.patch.object(research, "notebooklm", stub.notebooklm), \
-                mock.patch.object(research, "claude", stub.claude):
+        patches = {
+            "ROOT": root,
+            "CACHE_DIR": root / "cache",
+            "TITLES_FILE": titles,
+            "MEMORY_DB": root / "memory.db",
+            "REUSE_DIR": root / "reuse",
+            "VOCAB_FILE": root / "vocabulary.json",
+            "NOTEBOOK": "test-notebook",
+            "preflight": lambda *a, **kw: {"ok": True, "cached": True},
+            "run_child": lambda run, cmd, **kw: (0, "{}", "", None),
+            "notebooklm": stub.notebooklm,
+            "claude": stub.claude,
+        }
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch.object(research.settings, "LOGS_DIR", root / "logs"))
+            # Each research_* module imports the names it uses, so patch every module that has one.
+            for module in research.MODULES:
+                for name, value in patches.items():
+                    if hasattr(module, name):
+                        stack.enter_context(mock.patch.object(module, name, value))
             yield

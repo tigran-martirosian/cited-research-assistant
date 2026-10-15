@@ -59,11 +59,6 @@ export const ArrowRightIcon = (p: P) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </Icon>
 );
-export const ArrowUpIcon = (p: P) => (
-  <Icon {...p}>
-    <path d="M12 19V5M5 12l7-7 7 7" />
-  </Icon>
-);
 export const StopIcon = (p: P) => (
   <Icon {...p}>
     <rect x="6" y="6" width="12" height="12" rx="2" />

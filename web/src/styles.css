@@ -1531,6 +1531,13 @@ button:disabled {
   min-width: 0;
 }
 
+.source-text .cited-line {
+  background: var(--brass-soft);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--brass-soft);
+  border-radius: 2px;
+}
+
 .source-text.extra {
   border-left-color: var(--border-strong);
   background: var(--inset);

@@ -1,6 +1,6 @@
 # How a question moves through the pipeline
 
-This follows one question from the web page to the saved answer. Function names are in `research.py` unless another file is named.
+This follows one question from the web page to the saved answer. Function names are in the `research_*.py` modules unless another file is named.
 
 ## 1. From the browser to the pipeline
 
@@ -106,6 +106,6 @@ s6    3/3      39.2   42.1       0    0
 - **The web UI is covered by the type check and the build** (`npm run build`).
 
 - **Shaped by its first library.** The pipeline assumes one main author, dated talks with `Q:` / `A:` lines and recipe-like passages with amounts. The number checks know kitchen-style units, Fahrenheit and durations (seconds to years). They do not know dollar amounts, so a figure like "180 dollars per night" is not checked against the passages; days, weeks and years are. Percentages have their own check (section 4).
-- **Library-specific settings.** The alias groups and generic subject words in `research.py`, the source-title patterns, the alias list in `prompts/planner.txt` and the example chips in the UI are set for the sample corpus.
+- **Library-specific settings.** The alias groups and generic subject words in the `research_*.py` modules, the source-title patterns, the alias list in `prompts/planner.txt` and the example chips in the UI are set for the sample corpus.
 - **Unused code is kept** (see section 8).
 - **Developed on Windows.** The offline tests also run on Linux in GitHub Actions.

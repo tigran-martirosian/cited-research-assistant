@@ -2,7 +2,11 @@
 
 Cited Research Assistant answers questions from a large private collection of documents and shows the source passage for every statement. You ask a question, it finds the passages in the library, writes an answer that cites them, and then checks the answer's quotes and numbers against those passages with plain Python. It runs on my computer, from the terminal or a web page.
 
-![A finished answer in the web UI: a plain question, a short answer, numbered citations and the dated sources under it](docs/screenshot.png)
+![A saved answer in the web UI: short answer, numbered citations, and under it the passage behind each one, with a click on citation 3 opening its source](docs/demo.gif)
+
+The recording is a saved answer from the sample corpus opened in the web UI, not a live run.
+
+![The finished answer: a plain question, a short answer, numbered citations and the dated sources under it](docs/screenshot.png)
 
 My own library is private and not included. The screenshot uses `sample_corpus/`, a few short documents from a made-up company (sample data).
 
@@ -19,7 +23,7 @@ There are no API keys. The models run through the Claude Code command line (`cla
 
 ## Where the code is
 
-- `research.py`: the whole pipeline, in one large file. If you only look at one part, the checks start at `citation_checks`.
+- `research.py`: the pipeline's entry point. The code behind it is split by job into the `research_*.py` modules: `research_base` (settings, calls to `claude` and NotebookLM), `research_plan`, `research_search`, `research_reuse` (memory and reuse of earlier answers), `research_checks`, `research_answer` and `research_run`, which holds `research()` itself. If you only look at one part, the checks are in `research_checks.py`, starting at `citation_checks`.
 - `research_memory.py`: the memory database.
 - `server/` and `serve.py`: the FastAPI app. It streams progress to the browser.
 - `web/`: the React and TypeScript UI, built with Vite.
@@ -55,7 +59,7 @@ pip install -r requirements-dev.txt
 python -m unittest discover -s tests -t .
 ```
 
-99 tests, all offline. On Windows 18 of them are skipped: 15 live tests that need a signed-in `claude`, and three that need Linux or a git checkout.
+99 tests, all offline. On Windows 17 of them are skipped: 15 live tests that need a signed-in `claude`, and three that need Linux or a git checkout.
 
 The offline tests cover the separate steps. The full path from question to answer is covered by the live tests and the eval run.
 

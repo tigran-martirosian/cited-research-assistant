@@ -57,8 +57,6 @@ URL = re.compile(r"https://\S+")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*(?:\x07|\x1b\\)|\x1b[=>()][0-9A-Za-z]?")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 OUTPUT_LINES = 40  # sign-in output kept for display
-STATES = ("unknown", "checking", "connected", "disconnected", "connecting", "reauth_required",
-          "error")
 
 
 def load_worker():
