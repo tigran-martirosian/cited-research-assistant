@@ -64,3 +64,7 @@ python -m unittest discover -s tests -t .
 The offline tests cover the separate steps. The full path from question to answer is covered by the live tests and the eval run.
 
 I ran the six questions in `evals/questions.json` live against the sample corpus on 2026-10-01, and 6 of 6 passed. It's one run on a small corpus, so it shows the pipeline works end to end, not how accurate it is. The scorer's table is in [docs/architecture.md](docs/architecture.md#eval-run), and the other known limits are [further down the same page](docs/architecture.md#known-limits).
+
+## License
+
+See [LICENSE](LICENSE).
