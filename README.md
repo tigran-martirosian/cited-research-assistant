@@ -1,6 +1,10 @@
 # Cited Research Assistant
 
-Cited Research Assistant answers questions from a large private collection of documents and shows the source passage for every statement. You ask a question, it finds the passages in the library, writes an answer that cites them, and then checks the answer's quotes and numbers against those passages with plain Python. It runs on my computer, from the terminal or a web page.
+**English** | [Русский](README.ru.md)
+
+[![Tests](https://github.com/tigran-martirosian/cited-research-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/tigran-martirosian/cited-research-assistant/actions/workflows/tests.yml)
+
+Cited Research Assistant answers questions over a local document collection, shows the exact source passage behind every statement, and checks the answer's quotes, amounts, and durations against those passages in plain Python. It runs locally from the terminal or a FastAPI and React web UI.
 
 ![A saved answer in the web UI: short answer, numbered citations, and under it the passage behind each one, with a click on citation 3 opening its source](docs/demo.gif)
 
